@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Modern Library Home Page</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#7f13ec",
+            "primary-dark": "#5e0eb0",
+            "background-light": "#f7f6f8",
+            "background-dark": "#191022",
+            "surface-light": "#ffffff",
+            "surface-dark": "#231630",
+          },
+          fontFamily: {
+            "display": ["Manrope", "sans-serif"]
+          },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+          boxShadow: {
+            'soft-purple': '0 10px 40px -10px rgba(127, 19, 236, 0.15)',
+            'glow': '0 0 20px rgba(127, 19, 236, 0.3)',
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+
+<body
+  class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 font-display transition-colors duration-300">
+  
+  <nav class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10 dark:border-primary/20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+          <span class="material-icons text-primary text-3xl">local_library</span>
+          <span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Lumina<span
+              class="text-primary">Lib</span></span>
+        </div>
+        
+        <div class="hidden md:block">
+          <div class="ml-10 flex items-baseline space-x-8">
+            <a class="text-primary font-semibold px-3 py-2 rounded-md text-sm transition-colors" href="/">Home</a>
+            <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors"
+              href="search.html">Search</a>
+            <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors"
+              href="#gallery">Gallery</a>
+            <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors"
+              href="#about">About</a>
+            <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors"
+              href="#facilities">Facilities</a>
+          </div>
+        </div>
+        
+        <div class="hidden md:flex items-center gap-4">
+          <button class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary">
+            <span class="material-icons">search</span>
+          </button>
+          <a class="bg-primary hover:bg-primary-dark text-white px-6 py-2.5 rounded-full text-sm font-bold shadow-soft-purple transition-all transform hover:-translate-y-0.5"
+            href="#join">
+            Join Now
+          </a>
+        </div>
+        
+        <div class="-mr-2 flex md:hidden">
+          <button id="mobile-menu-btn"
+            class="inline-flex items-center justify-center p-2 rounded-md text-slate-600 dark:text-slate-300 hover:text-primary focus:outline-none"
+            type="button">
+            <span class="material-icons" id="menu-icon">menu</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="absolute top-20 left-0 w-full bg-white dark:bg-background-dark border-b border-primary/10 shadow-xl md:hidden transform scale-y-0 opacity-0 origin-top transition-all duration-300 ease-in-out">
+      <div class="px-6 pt-4 pb-6 space-y-2 flex flex-col">
+        <a class="block text-primary font-bold px-3 py-3 rounded-md text-base hover:bg-primary/5" href="#">Home</a>
+        <a class="block text-slate-600 dark:text-slate-300 font-medium px-3 py-3 rounded-md text-base hover:text-primary hover:bg-primary/5" href="search.html">Search</a>
+        <a class="block text-slate-600 dark:text-slate-300 font-medium px-3 py-3 rounded-md text-base hover:text-primary hover:bg-primary/5" href="#gallery">Gallery</a>
+        <a class="block text-slate-600 dark:text-slate-300 font-medium px-3 py-3 rounded-md text-base hover:text-primary hover:bg-primary/5" href="#about">About</a>
+        <a class="block text-slate-600 dark:text-slate-300 font-medium px-3 py-3 rounded-md text-base hover:text-primary hover:bg-primary/5" href="#facilities">Facilities</a>
+        <div class="pt-4 mt-2 border-t border-slate-100 dark:border-slate-800">
+          <a class="block w-full text-center bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-full text-base font-bold shadow-lg" href="#join">
+            Join Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="relative overflow-hidden bg-background-light dark:bg-background-dark pt-16 pb-24 lg:pt-32 lg:pb-40">
+    <div
+      class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-primary/10 rounded-full blur-3xl opacity-50 pointer-events-none">
+    </div>
+    <div
+      class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-primary/20 rounded-full blur-3xl opacity-30 pointer-events-none">
+    </div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+        <div class="text-left">
+          <span
+            class="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary font-semibold text-sm mb-6 border border-primary/20">
+            The Future of Reading
+          </span>
+          <h1 class="text-5xl lg:text-7xl font-extrabold text-slate-900 dark:text-white leading-[1.1] mb-6">
+            Reimagining the <br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-400">Library
+              Experience</span>
+          </h1>
+          <p class="text-lg text-slate-600 dark:text-slate-300 mb-8 max-w-lg leading-relaxed">
+            Discover a sanctuary where traditional wisdom meets modern innovation. Access thousands of books, digital
+            archives, and quiet spaces designed for thought.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <button
+              class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-8 py-3.5 rounded-lg text-base font-bold hover:shadow-lg transition-all">
+              Browse Catalog
+            </button>
+            <button
+              class="flex items-center gap-2 px-8 py-3.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-surface-dark border border-slate-200 dark:border-slate-700 hover:border-primary dark:hover:border-primary transition-all">
+              <span class="material-icons text-primary text-xl">play_circle_outline</span>
+              Virtual Tour
+            </button>
+          </div>
+          <div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-700 flex gap-12">
+            <div>
+              <p class="text-3xl font-bold text-slate-900 dark:text-white">50k+</p>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Books & Journals</p>
+            </div>
+            <div>
+              <p class="text-3xl font-bold text-slate-900 dark:text-white">24/7</p>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Digital Access</p>
+            </div>
+            <div>
+              <p class="text-3xl font-bold text-slate-900 dark:text-white">120+</p>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Study Spaces</p>
+            </div>
+          </div>
+        </div>
+        <div class="relative lg:h-[600px] flex items-center justify-center">
+          <div
+            class="relative w-full h-full rounded-3xl overflow-hidden shadow-2xl shadow-primary/20 bg-gradient-to-tr from-primary/5 to-purple-100 dark:from-primary/10 dark:to-background-dark border border-white/20">
+            <img alt="Abstract 3D floating books illustration with purple gradient lighting"
+              class="w-full h-full object-cover opacity-80 mix-blend-multiply dark:mix-blend-overlay"
+              data-alt="Abstract 3D floating books illustration with purple gradient lighting"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpIcPdITtOeJnyviYiArFSLeVCZ8-FIWrd4SXfIHi9ZLVC5oMYmkjO5PbieDpUux1XElmTiWTQegDyzcM93FW6cbEtuHPDfRjOWTerEBoQw2rRGIbyqZGp_-vDAVlwDIEYuBM5wBJ5hhA_BrAkYDeiEh_UEffMdA2wy67xwMOTAb6Jigauy9BJtjGa17ROUvqPBPFyrfAni1QBtXXbxH2t82AAx7AWbMnf-QKld2CR94YcEITt1LUjV5DZMu20WTzxdmF0EnRol1xg" />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-background-light dark:from-background-dark to-transparent opacity-20">
+            </div>
+            <div
+              class="absolute bottom-10 left-10 right-10 p-6 bg-white/90 dark:bg-surface-dark/90 backdrop-blur-sm rounded-xl border border-white/20 shadow-lg">
+              <div class="flex items-center gap-4">
+                <div class="h-12 w-12 rounded-full bg-primary hidden sm:flex items-center justify-center text-white">
+                  <span class="material-icons">auto_stories</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-900 dark:text-white">New Arrivals</h3>
+                  <p class="text-sm text-slate-500 dark:text-slate-400">Check out the latest sci-fi collection added
+                    today.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="py-20 bg-white dark:bg-surface-dark relative">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8">
+      <div
+        class="flex flex-col md:flex-row items-center gap-12 bg-background-light dark:bg-background-dark p-8 md:p-12 rounded-2xl shadow-soft-purple border border-slate-100 dark:border-slate-800">
+        <div class="w-full md:w-1/3 flex justify-center">
+          <div
+            class="relative w-48 md:w-64 aspect-[2/3] rounded-lg shadow-2xl transform md:-rotate-3 hover:rotate-0 transition-transform duration-500 cursor-pointer group">
+            <img alt="High quality book cover of 'The Midnight Library' with blue and purple hues"
+              class="w-full h-full object-cover rounded-lg"
+              data-alt="High quality book cover of 'The Midnight Library' with blue and purple hues"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-y33Sf0HOmZe0tzToz_4l9yZ_rtyoMYvvSIs804JpvD-V5gncurIe6jFDu8wzq-lh-a5EgP0-RovhSqONxZv-FoJu0dEQvxTifuUehubDv4FgpKlpLwxF6pySF6ILobO1-u7nF2m-QJYM13fOxMY_ILoOuukE1nj5vLz0QraxhO8fTf8qXQnoF68DWiICd8NpKiZcvGuBjMkDpG_K9s6Vf7ByG8t-ngKb4_kEr9pfait0qmhii2yCIEG5Awlcyt6W2yoUCfTY0fSc" />
+            <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors rounded-lg"></div>
+          </div>
+        </div>
+        <div class="w-full md:w-2/3 text-center md:text-left">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider mb-4">
+            <span class="material-icons text-sm">star</span> Book of the Week
+          </div>
+          <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-2">The Midnight Library</h2>
+          <p class="text-lg text-primary font-medium mb-6">by Matt Haig</p>
+          <p class="text-slate-600 dark:text-slate-300 mb-8 leading-relaxed max-w-2xl">
+            Between life and death there is a library, and within that library, the shelves go on forever. Every book
+            provides a chance to try another life you could have lived. To see how things would be if you had made other
+            choices... Would you have done anything different, if you had the chance to undo your regrets?
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+            <button
+              class="px-6 py-3 rounded-lg bg-primary text-white font-semibold shadow-lg shadow-primary/30 hover:bg-primary-dark transition-colors">
+              Reserve Now
+            </button>
+            <button
+              class="px-6 py-3 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+              Read Sample
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-background-light dark:bg-background-dark">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex justify-between items-end mb-10">
+        <div>
+          <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Trending Books</h2>
+          <p class="text-slate-500 dark:text-slate-400 mt-2">Most read by our community this month.</p>
+        </div>
+        <a class="text-primary font-semibold hover:text-primary-dark flex items-center gap-1 group" href="#">
+          View All <span
+            class="material-icons text-sm transition-transform group-hover:translate-x-1">arrow_forward</span>
+        </a>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 lg:gap-8">
+        
+        <div class="group cursor-pointer">
+          <div
+            class="aspect-[2/3] bg-slate-200 dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 relative mb-4 transform hover:-translate-y-1">
+            <img alt="Book cover: Minimalism abstract art" class="w-full h-full object-cover"
+              data-alt="Book cover: Minimalism abstract art"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYL3hAufX5SyesZPZ6zB-_mdL-ZjnsMlbLWSVrOyWV8HRCXnpZFFKkMKLWR_Hpd1oV6Gp3XGHVpCOb_Pz6KLkOP4HC_3jNuaZnEwMkjxJNfPeMo7GWEPq-Uv2eIYKSGpHCvGWd1Q0-H7M7HJUD5yHuKSZLm3ZazkUyoLMJ2CaqXynjtJzZLGHkcjQzIOqJcpfuZ_ax0v7eNhHHuWrP4sAzPaRYMENODALJcqNnwlBug7v3Nov9BPqXWWokyuRw_GP_QBi8tVjqUEvH" />
+            <div
+              class="absolute top-2 right-2 bg-white/90 dark:bg-black/80 px-2 py-1 rounded text-xs font-bold text-slate-900 dark:text-white backdrop-blur-sm">
+              4.8 ★
+            </div>
+          </div>
+          <h3
+            class="font-bold text-slate-900 dark:text-white text-lg truncate group-hover:text-primary transition-colors">
+            Atomic Habits</h3>
+          <p class="text-slate-500 dark:text-slate-400 text-sm">James Clear</p>
+        </div>
+
+        <div class="group cursor-pointer">
+          <div
+            class="aspect-[2/3] bg-slate-200 dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 relative mb-4 transform hover:-translate-y-1">
+            <img alt="Book cover: Nature and philosophy" class="w-full h-full object-cover"
+              data-alt="Book cover: Nature and philosophy"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7dOOIDATJLAyAMQfDtCoUmtH8a3ZGKamIhI3ZnwyDrJcwC6QncCri1O8yf0IoBDk674a8HAdRDb74xo17t-BDwZAJG3giZ1h7r3LOR1iQEAIOqlJN8YHDqFTPrcJJYaLKv0aoFeo50GI8FjxIInQfbs2XGsPulp3UA_jxuC9PIQwdmAnuT3cYOTCrcAXneBv0D8EXJ1crcsxL-NEe-zawjhfr9sYvQDIZfHic8cqCcMul5ETbwhk7P__2WDPbI1yCMUiJMMPgi7un" />
+            <div
+              class="absolute top-2 right-2 bg-white/90 dark:bg-black/80 px-2 py-1 rounded text-xs font-bold text-slate-900 dark:text-white backdrop-blur-sm">
+              4.9 ★
+            </div>
+          </div>
+          <h3
+            class="font-bold text-slate-900 dark:text-white text-lg truncate group-hover:text-primary transition-colors">
+            Thinking, Fast & Slow</h3>
+          <p class="text-slate-500 dark:text-slate-400 text-sm">Daniel Kahneman</p>
+        </div>
+
+        <div class="group cursor-pointer">
+          <div
+            class="aspect-[2/3] bg-slate-200 dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 relative mb-4 transform hover:-translate-y-1">
+            <img alt="Book cover: Dark mysterious fiction" class="w-full h-full object-cover"
+              data-alt="Book cover: Dark mysterious fiction"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_XY9i3TwjYfziyzwK_xdkrFJCfabOz6iHjk-cBUPTi2vtJMABtg0hZFh92RctKFOz2G-mnEzRuhIWF1WdT01EwWaTWqmTaE4jWlDcv1axZwgWxhj9XwwRwuc3xi-DtFgoQi_LcWooQrPbUEoqw74uXvEcmJMs7tnI_RP7O96R_UVPjknUHCemWbyuAit4BJYdLX_oYABPKjJZjrE0tti5wDI9wPLdiOXSA1_La3fBoUTit7NAUalkDYS8UaBE6ez1X0owcTedUwx5" />
+             <div
+              class="absolute top-2 right-2 bg-white/90 dark:bg-black/80 px-2 py-1 rounded text-xs font-bold text-slate-900 dark:text-white backdrop-blur-sm">
+              4.7 ★
+            </div>
+          </div>
+          <h3
+            class="font-bold text-slate-900 dark:text-white text-lg truncate group-hover:text-primary transition-colors">
+            Dune</h3>
+          <p class="text-slate-500 dark:text-slate-400 text-sm">Frank Herbert</p>
+        </div>
+
+        <div class="group cursor-pointer">
+          <div
+            class="aspect-[2/3] bg-slate-200 dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 relative mb-4 transform hover:-translate-y-1">
+            <img alt="Book cover: Stack of books on white" class="w-full h-full object-cover"
+              data-alt="Book cover: Stack of books on white"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpkoevTw1zwWhiREmHK06OsWSthIzswX3LTR5djfvx-dhU2-qr7DO2nruwg5U3KFnV7rNh9L4TvIYonCiARp0b701QdhxuFqU-R7dZjYU9W1O1YHGXYWj7yKnwIMwDzuR8zWOSi1D85bP19PBzabPQIAczx8_OU6sb-x-7SCm5iqA2T_wtXVhFkHjl2VwVUGwPZtykkD2pHQfXrG_pwsuAktq6aObiwf_eHiWfsdg-Xp5Jpdzn0Rjup9bUrJHtR_GKikWO_QHqpI6j" />
+             <div
+              class="absolute top-2 right-2 bg-white/90 dark:bg-black/80 px-2 py-1 rounded text-xs font-bold text-slate-900 dark:text-white backdrop-blur-sm">
+              4.8 ★
+            </div>
+          </div>
+          <h3
+            class="font-bold text-slate-900 dark:text-white text-lg truncate group-hover:text-primary transition-colors">
+            Sapiens</h3>
+          <p class="text-slate-500 dark:text-slate-400 text-sm">Yuval Noah Harari</p>
+        </div>
+
+        <div class="group cursor-pointer">
+          <div
+            class="aspect-[2/3] bg-slate-200 dark:bg-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 relative mb-4 transform hover:-translate-y-1">
+            <img alt="Book cover: Open book with glasses" class="w-full h-full object-cover"
+              data-alt="Book cover: Open book with glasses"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOWy-hUE_56zvBL3e-_rjvToW-MbfQ4V6dSrwk0IOkhnbZLP5xOYCugxkxjaUEAbuaX6T3kFKWKzuws7f4YmyrMRddadAiCI7vqcjSKxh0UNA_fRXEIwgLrsknjsqnK1jrThuJgGqGBnBTzRZ7whh0LcZ7Oaicv5kbSoLZovxkHo9RDMLVKOVDLXCKAVXoNgSQD9LTJYQlIw0r7pSasIXChzhmajhm7CGuCnjO3qTWyGwTzhe2pBX-GdXQMWpb03hjpF35aQMK4GdA" />
+             <div
+              class="absolute top-2 right-2 bg-white/90 dark:bg-black/80 px-2 py-1 rounded text-xs font-bold text-slate-900 dark:text-white backdrop-blur-sm">
+              4.6 ★
+            </div>
+          </div>
+          <h3
+            class="font-bold text-slate-900 dark:text-white text-lg truncate group-hover:text-primary transition-colors">
+            Educated</h3>
+          <p class="text-slate-500 dark:text-slate-400 text-sm">Tara Westover</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 bg-white dark:bg-surface-dark overflow-hidden" id="gallery">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 mb-12 text-center">
+      <h2 class="text-4xl font-bold text-slate-900 dark:text-white mb-4">Our Modern Spaces</h2>
+      <p class="text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">Designed for comfort, silence, and inspiration.
+        Explore our state-of-the-art facilities.</p>
+    </div>
+    <div class="flex overflow-x-auto gap-6 px-6 lg:px-8 pb-8 no-scrollbar snap-x snap-mandatory max-w-[1400px] mx-auto">
+      <div class="flex-none w-80 md:w-96 snap-center group relative rounded-xl overflow-hidden h-64">
+        <img alt="Bright modern library interior with large windows and white shelves"
+          class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+          data-alt="Bright modern library interior with large windows and white shelves"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuA70ENQFuNJrRpa6VlhfwN9ZWm-wkAKf_sNGLe0KZx3KFBs-BzwwguOom9E_nvIHJ2Zk8KeY-PooLvQwvT6fsZyt6kU0NLVnswFRY7R5YfmDw5sM4xeD_gOgjNNNwP3DxYBOInXfjDoH3yZLq49VomP9aaQK7bE0tiiWhr8h-CSmpDOjb37ct28sh_WO71Yq6ihJIldPh1xS2leUD8Z820hyAxlaOoG3iyyhctWaaJMjVKeUum906958_KHD84j-WNm5LK2BMMprPM2" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+          <p class="text-white font-bold text-lg">Main Reading Hall</p>
+        </div>
+      </div>
+      <div class="flex-none w-80 md:w-96 snap-center group relative rounded-xl overflow-hidden h-64">
+        <img alt="Cozy reading nook with purple armchair and lamp"
+          class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+          data-alt="Cozy reading nook with purple armchair and lamp"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4vLD41mwlvNjBwCfCweUF3pBOurC-GxkcpoUTBePcL53y7btP-oWWeThjG0pRCrNaCXGRU37QEx94sS2RmfO2OKKtM7FqkNTarpaJ7JL6iDchtA-_rwq9HDHtHuBcc6bWlPzcho5uNrJmn_aquO8_Llq3X-0pONq2xLkMk3lm_JqDV0JvYnZM8gLvxhEUFSeDYWs35byBBuaVJSoSWFpAXSsCHnDXOqMj1OlJ5A2syHRnLSn2CFpHnUaTs7PR0dgeKNMFTaRdbXbw" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+          <p class="text-white font-bold text-lg">Quiet Zones</p>
+        </div>
+      </div>
+      <div class="flex-none w-80 md:w-96 snap-center group relative rounded-xl overflow-hidden h-64">
+        <img alt="Modern computer lab with sleek desks"
+          class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+          data-alt="Modern computer lab with sleek desks"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuALPAlbYVAT62WMFyDzR6awcQZ7DSCqQeRPeJoyZuzlMrj8GdL5ceJJUQkP19BIr-hjC8zFHz625ByxPTeEkpo2A5X7YksgsI9pM4kdZOvSmuIDb0WWaDCJQxnNZISLnb0NKwOP9_6jZ2WoC5Bv7a-PLdFJpDtjUbswrrnWUkKcHeqPXKb5i4-kzv8D-rEs_oDNsipnGyt5_cVPMxGX2g1o5KTeB5sRC33SgiU7w9lc68I7xopyanc7o6u5CYtYSMvJCGlMjw5aoReF" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+          <p class="text-white font-bold text-lg">Digital Archive Hub</p>
+        </div>
+      </div>
+      <div class="flex-none w-80 md:w-96 snap-center group relative rounded-xl overflow-hidden h-64">
+        <img alt="Minimalist meeting room with glass walls"
+          class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+          data-alt="Minimalist meeting room with glass walls"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAB__l60yMt5enBzTFBC7sg_ZRsFQQc3WOCvmgvvaNu4kK9DIS2stlntOlMr6t8HlEnecPVN1ljRJbrEm_RQb-099lmXcX-vlPZzNRgBmKTnd73EwwPhyHWZ0zY8AT0EKn_u2L2RXX-aGnNpMGOgi0D-jknPAm9VZB1wN3t_FwkEhCJVTRoCPuQd--W83K4oDMCy6KPLPhfKopgIiW0vqGdEKzW4WxC3uXcJSCTMz3Csi8q9rI5h11eOllubQa1g8oxAWFIAJmgfEmq" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-6">
+          <p class="text-white font-bold text-lg">Collaboration Pods</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 bg-background-light dark:bg-background-dark" id="join">
+    <div class="max-w-5xl mx-auto px-6 lg:px-8">
+      <div class="relative rounded-3xl overflow-hidden bg-primary shadow-2xl shadow-primary/40">
+        <div class="absolute inset-0 opacity-10">
+          <svg class="h-full w-full" preserveaspectratio="none" viewbox="0 0 100 100">
+            <path d="M0 100 C 20 0 50 0 100 100 Z" fill="white"></path>
+          </svg>
+        </div>
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center p-12 lg:p-16">
+          <div class="text-white">
+            <h2 class="text-4xl font-extrabold mb-4">Join the Community</h2>
+            <p class="text-purple-100 text-lg mb-8">Unlock premium access to our physical spaces, exclusive events, and
+              unlimited digital borrowing.</p>
+            <ul class="space-y-3 mb-8">
+              <li class="flex items-center gap-3">
+                <span class="material-icons text-purple-200">check_circle</span>
+                <span>Priority reservation for study rooms</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="material-icons text-purple-200">check_circle</span>
+                <span>Access to 50+ partner libraries</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="material-icons text-purple-200">check_circle</span>
+                <span>Free high-speed WiFi & Printing</span>
+              </li>
+            </ul>
+          </div>
+          <div
+            class="bg-white dark:bg-surface-dark rounded-2xl p-8 text-center shadow-xl transform md:scale-105 border border-purple-100 dark:border-none">
+            <p class="text-slate-500 dark:text-slate-400 font-medium uppercase tracking-wide text-sm mb-2">Annual
+              Membership</p>
+            <div class="flex justify-center items-baseline mb-6">
+              <span class="text-5xl font-extrabold text-slate-900 dark:text-white">399</span>
+              <span class="text-xl text-slate-500 ml-1">/year</span>
+            </div>
+            <button
+              class="w-full py-4 rounded-xl bg-primary text-white font-bold text-lg hover:bg-primary-dark transition-colors shadow-lg shadow-primary/20 mb-4">
+              Become a Member
+            </button>
+            <p class="text-xs text-slate-400">Student & Senior discounts available.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-white dark:bg-surface-dark">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div>
+          <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-6">Visit Us</h2>
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="bg-primary/10 p-3 rounded-lg text-primary">
+                <span class="material-icons">location_on</span>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 dark:text-white">Central Location</h4>
+                <p class="text-slate-600 dark:text-slate-400">124 Innovation Drive, Knowledge City, KD 94012</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="bg-primary/10 p-3 rounded-lg text-primary">
+                <span class="material-icons">schedule</span>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 dark:text-white">Opening Hours</h4>
+                <p class="text-slate-600 dark:text-slate-400">Mon - Fri: 8:00 AM - 10:00 PM</p>
+                <p class="text-slate-600 dark:text-slate-400">Sat - Sun: 9:00 AM - 8:00 PM</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="bg-primary/10 p-3 rounded-lg text-primary">
+                <span class="material-icons">train</span>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 dark:text-white">Getting Here</h4>
+                <p class="text-slate-600 dark:text-slate-400">5 min walk from Central Metro Station.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div
+          class="h-80 lg:h-auto rounded-2xl overflow-hidden shadow-lg border border-slate-200 dark:border-slate-700 relative">
+          <img alt="Map of library location in city center"
+            class="w-full h-full object-cover transition-all duration-500"
+            data-alt="Map of library location in city center" data-location="Knowledge City"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPSQSYhiFCXOuvwrKRZfYKYDMtfsAhDN7MggjSN1AacyZPyEmDFxgXysBU1mV9eB_t0qXLu7uldmk1Nd6WISghc9euVCeHTc4jMHbPkTIt32UkQ1McGuyIz4_vI3WXbShjZ2ue3x16efmqUtgvnwlMF49n2NKBjFLovlcwsz7kFPC3qzZ3VZHYDGwpaA3iVpiBuM3Oyhz6kU86FsSS6oXuiduFLrAZNtLCpY415H3sezoodh9QSR1II9PoO_T-gk8_luwezVYx8B8x" />
+          <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+            <div class="bg-primary text-white p-2 rounded-full shadow-lg shadow-primary/40 animate-bounce">
+              <span class="material-icons block">location_on</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer
+    class="bg-background-light dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+        <div class="col-span-1 md:col-span-1">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="material-icons text-primary text-2xl">local_library</span>
+            <span class="text-lg font-bold text-slate-900 dark:text-white">Lumina<span
+                class="text-primary">Lib</span></span>
+          </div>
+          <p class="text-slate-500 dark:text-slate-400 text-sm mb-6">
+            Empowering minds through accessible knowledge and inspiring spaces since 2023.
+          </p>
+          <div class="flex gap-4">
+            <a class="text-slate-400 hover:text-primary transition-colors" href="#"><span
+                class="material-icons">facebook</span></a>
+            <a class="text-slate-400 hover:text-primary transition-colors" href="#"><span
+                class="material-icons">photo_camera</span></a> <a class="text-slate-400 hover:text-primary transition-colors" href="#"><span
+                class="material-icons">alternate_email</span></a> </div>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-900 dark:text-white mb-4">Explore</h4>
+          <ul class="space-y-2 text-sm text-slate-500 dark:text-slate-400">
+            <li><a class="hover:text-primary transition-colors" href="#">Catalog</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#">Digital Archives</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#">Study Rooms</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#">Events</a></li>
+            <li><a class="hover:text-primary transition-colors" href="admin.html">Admin</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-900 dark:text-white mb-4">Support</h4>
+          <ul class="space-y-2 text-sm text-slate-500 dark:text-slate-400">
+            <li><a class="hover:text-primary transition-colors" href="#">Help Center</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#">Accessibility</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#">My Account</a></li>
+            <li><a class="hover:text-primary transition-colors" href="#">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-slate-900 dark:text-white mb-4">Newsletter</h4>
+          <p class="text-slate-500 dark:text-slate-400 text-sm mb-4">Get the latest book arrivals and event updates.</p>
+          <div class="flex gap-2">
+            <input
+              class="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-primary"
+              placeholder="Email address" type="email" />
+            <button class="bg-primary hover:bg-primary-dark text-white p-2 rounded-lg transition-colors">
+              <span class="material-icons text-sm">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div
+        class="border-t border-slate-200 dark:border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-xs text-slate-500 dark:text-slate-400">© 2023 LuminaLib. All rights reserved.</p>
+        <div class="flex gap-6 text-xs text-slate-500 dark:text-slate-400">
+          <a class="hover:text-primary" href="#">Privacy Policy</a>
+          <a class="hover:text-primary" href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar transparency on scroll
+    window.addEventListener('scroll', function () {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 0) {
+        nav.classList.add('shadow-sm');
+      } else {
+        nav.classList.remove('shadow-sm');
+      }
+    });
+
+    // Mobile Menu Toggle with Animation
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const icon = document.getElementById('menu-icon');
+
+    btn.addEventListener('click', () => {
+        // Toggle the open class for logic if needed, but here we toggle Tailwind utility classes
+        if (menu.classList.contains('scale-y-0')) {
+            // Open Menu
+            menu.classList.remove('scale-y-0', 'opacity-0');
+            menu.classList.add('scale-y-100', 'opacity-100');
+            icon.textContent = 'close';
+        } else {
+            // Close Menu
+            menu.classList.remove('scale-y-100', 'opacity-100');
+            menu.classList.add('scale-y-0', 'opacity-0');
+            icon.textContent = 'menu';
+        }
+    });
+  </script>
+</body>
+
+</html>

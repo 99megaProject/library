@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Library Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8a2ce2",
+                        "primary-hover": "#7324bd",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191121",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    screens: {
+                        'xs': '320px', // Custom breakpoint for very small screens
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Smooth transition for sidebar */
+        .sidebar-transition {
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        /* Hide scrollbar for cleaner mobile look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-800 dark:text-gray-100 h-screen overflow-hidden flex">
+
+    <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-20 hidden md:hidden glass"></div>
+
+    <aside id="sidebar" class="fixed inset-y-0 left-0 w-64 bg-white dark:bg-[#231b2e] border-r border-gray-200 dark:border-gray-800 flex flex-col shadow-2xl md:shadow-sm z-30 transform -translate-x-full md:translate-x-0 md:relative sidebar-transition">
+        <div class="p-6 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-bold text-xl">L</div>
+                <span class="text-xl font-bold tracking-tight text-gray-900 dark:text-white">LibAdmin</span>
+            </div>
+            <button onclick="toggleSidebar()" class="md:hidden text-gray-500 hover:text-red-500">
+                <span class="material-icons">close</span>
+            </button>
+        </div>
+        
+        <nav class="flex-1 px-4 space-y-2 mt-4 overflow-y-auto">
+            <a class="flex items-center space-x-3 px-4 py-3 text-gray-500 hover:text-primary hover:bg-primary/10 rounded-lg transition-colors group" href="#">
+                <span class="material-icons text-xl group-hover:text-primary transition-colors">dashboard</span>
+                <span class="font-medium">Dashboard</span>
+            </a>
+            <a class="flex items-center space-x-3 px-4 py-3 bg-primary/10 text-primary rounded-lg transition-colors" href="#">
+                <span class="material-icons text-xl">library_books</span>
+                <span class="font-medium">Catalog Management</span>
+            </a>
+            <a class="flex items-center space-x-3 px-4 py-3 text-gray-500 hover:text-primary hover:bg-primary/10 rounded-lg transition-colors group" href="#">
+                <span class="material-icons text-xl group-hover:text-primary transition-colors">people</span>
+                <span class="font-medium">Users</span>
+            </a>
+            <a class="flex items-center space-x-3 px-4 py-3 text-gray-500 hover:text-primary hover:bg-primary/10 rounded-lg transition-colors group" href="#">
+                <span class="material-icons text-xl group-hover:text-primary transition-colors">analytics</span>
+                <span class="font-medium">Analytics</span>
+            </a>
+            <a class="flex items-center space-x-3 px-4 py-3 text-gray-500 hover:text-primary hover:bg-primary/10 rounded-lg transition-colors group" href="#">
+                <span class="material-icons text-xl group-hover:text-primary transition-colors">settings</span>
+                <span class="font-medium">Settings</span>
+            </a>
+        </nav>
+        
+        <div class="p-4 border-t border-gray-200 dark:border-gray-800">
+            <div class="flex items-center space-x-3 px-4 py-2">
+                <img class="w-10 h-10 rounded-full border-2 border-primary/20" alt="Admin Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcmQizW75DRRjBiwEUsDrYMplPJR0lRSmo5yQxvJlEf6nRgCJ8e9AQL3gOPqwRSTFeEDGkgs2fZHIQknw8bJr6x4GwxzD3y1tTn01Vzcl-3wtS2o_km5HaF3B2kF-YuornUN3Ih6bbX5O-93QKXbUSrWXQcvDExA5P81oSVYQPPZUL-tOTC2Jl_Q7UFJpO4INYyoO_Wj5XAqC_9lFyva6wQ1_63Gq5XPk3VDBJQEEpfeXQ3QY_wdmNS986YusupojihF_b1wHY2MTT" />
+                <div class="flex flex-col">
+                    <span class="text-sm font-semibold text-gray-900 dark:text-white">Jane Doe</span>
+                    <span class="text-xs text-gray-500">Head Librarian</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto relative h-full w-full">
+        <header class="bg-white dark:bg-[#231b2e] border-b border-gray-200 dark:border-gray-800 sticky top-0 z-20 px-4 md:px-8 py-4 md:py-6 flex flex-wrap justify-between items-center shadow-sm gap-4">
+            
+            <div class="flex items-center gap-3 w-full md:w-auto">
+                <button onclick="toggleSidebar()" class="md:hidden p-2 -ml-2 text-gray-600 hover:bg-gray-100 rounded-lg">
+                    <span class="material-icons">menu</span>
+                </button>
+                
+                <div class="flex-1">
+                    <h1 class="text-lg md:text-2xl font-bold text-gray-900 dark:text-white truncate">Library Manager</h1>
+                    <p class="text-xs md:text-sm text-gray-500 hidden xs:block">Manage catalog & status.</p>
+                </div>
+
+                <button class="md:hidden p-2 text-gray-400 hover:text-primary transition-colors relative">
+                    <span class="material-icons">notifications</span>
+                    <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
+                </button>
+            </div>
+
+            <div class="flex items-center space-x-2 w-full md:w-auto justify-between md:justify-end">
+                <div class="bg-primary/10 px-3 py-2 rounded-lg flex items-center space-x-2 border border-primary/20 flex-1 md:flex-none justify-center md:justify-start">
+                    <span class="material-icons text-primary text-xl">auto_stories</span>
+                    <div>
+                        <span class="text-[10px] font-semibold text-primary uppercase tracking-wide block">Total Books</span>
+                        <div class="text-base font-bold text-gray-900 dark:text-white leading-none">12,450</div>
+                    </div>
+                </div>
+                
+                <button class="hidden md:block p-2 text-gray-400 hover:text-primary transition-colors relative">
+                    <span class="material-icons">notifications</span>
+                    <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
+                </button>
+            </div>
+        </header>
+
+        <div class="p-4 md:p-8 max-w-7xl mx-auto space-y-6 md:space-y-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
+                <div class="bg-white dark:bg-[#231b2e] rounded-xl p-5 md:p-6 shadow-sm border border-gray-100 dark:border-gray-800 hover:shadow-md transition-shadow flex flex-col justify-between">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white">Upload Book</h3>
+                            <p class="text-gray-500 text-sm mt-1">Add to catalog manually.</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+                            <span class="material-icons">add</span>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <button class="w-full bg-primary hover:bg-primary-hover text-white font-medium py-3 px-4 rounded-lg flex items-center justify-center space-x-2 transition-colors shadow-lg shadow-primary/30">
+                            <span class="material-icons text-sm">add_circle_outline</span>
+                            <span>Add New</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-white dark:bg-[#231b2e] rounded-xl p-1 shadow-sm border border-gray-100 dark:border-gray-800 hover:shadow-md transition-shadow h-full flex flex-col">
+                    <div class="border-2 border-dashed border-primary/30 hover:border-primary/60 bg-primary/5 rounded-lg p-6 flex flex-col items-center justify-center h-full transition-colors cursor-pointer group relative overflow-hidden min-h-[160px]">
+                        <div class="w-12 h-12 rounded-full bg-white dark:bg-gray-800 shadow-sm flex items-center justify-center mb-3 z-10 group-hover:scale-110 transition-transform">
+                            <span class="material-icons text-primary text-2xl">upload_file</span>
+                        </div>
+                        <h3 class="text-gray-900 dark:text-white font-semibold z-10">Bulk Upload</h3>
+                        <p class="text-gray-500 text-xs mt-1 text-center max-w-xs z-10">Drop <span class="font-mono text-primary bg-primary/10 px-1 rounded">.xlsx</span> file</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="md:col-span-2">
+                    <div class="bg-white dark:bg-[#231b2e] rounded-xl p-5 md:p-6 shadow-sm border border-gray-100 dark:border-gray-800">
+                        <h3 class="text-sm font-semibold text-gray-900 dark:text-white mb-4 flex items-center space-x-2">
+                            <span class="material-icons text-gray-400 text-sm">search_off</span>
+                            <span>Find & Remove</span>
+                        </h3>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <div class="relative flex-1">
+                                <span class="material-icons absolute left-3 top-3 text-gray-400">search</span>
+                                <input class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-red-500/20 focus:border-red-500 transition-all outline-none text-sm" placeholder="ISBN or Title..." type="text" />
+                            </div>
+                            <button class="bg-white border border-red-200 text-red-600 hover:bg-red-50 font-medium py-2.5 px-6 rounded-lg transition-colors flex items-center justify-center space-x-2 text-sm shadow-sm w-full sm:w-auto">
+                                <span class="material-icons text-sm">delete_outline</span>
+                                <span>Delete</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col gap-3 justify-center">
+                    <button class="bg-white dark:bg-[#231b2e] hover:bg-gray-50 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-200 font-medium py-3 px-4 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm transition-all flex items-center justify-between group">
+                        <div class="flex items-center space-x-3">
+                            <span class="material-icons text-primary/70 group-hover:text-primary">edit_note</span>
+                            <span class="text-sm">Update Books</span>
+                        </div>
+                        <span class="material-icons text-gray-400 text-sm">arrow_forward_ios</span>
+                    </button>
+                    <button class="bg-white dark:bg-[#231b2e] hover:bg-gray-50 dark:hover:bg-gray-800 text-gray-700 dark:text-gray-200 font-medium py-3 px-4 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm transition-all flex items-center justify-between group">
+                        <div class="flex items-center space-x-3">
+                            <span class="material-icons text-primary/70 group-hover:text-primary">tune</span>
+                            <span class="text-sm">Catalog Settings</span>
+                        </div>
+                        <span class="material-icons text-gray-400 text-sm">arrow_forward_ios</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white dark:bg-[#231b2e] rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 overflow-hidden">
+                <div class="px-5 py-4 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center bg-gray-50/50 dark:bg-gray-800/20">
+                    <h3 class="font-bold text-gray-900 dark:text-white text-sm md:text-base">Recent Uploads</h3>
+                    <a class="text-xs md:text-sm text-primary font-medium hover:text-primary-hover flex items-center space-x-1" href="#">
+                        <span>View All</span>
+                        <span class="material-icons text-sm">arrow_forward</span>
+                    </a>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm text-gray-600 dark:text-gray-300 min-w-[500px]">
+                        <thead class="bg-gray-50 dark:bg-gray-800/50 text-xs uppercase text-gray-500 dark:text-gray-400 font-semibold">
+                            <tr>
+                                <th class="px-4 md:px-6 py-4 rounded-tl-lg">Book Details</th>
+                                <th class="px-4 md:px-6 py-4">ISBN</th>
+                                <th class="px-4 md:px-6 py-4">Date</th>
+                                <th class="px-4 md:px-6 py-4 text-right rounded-tr-lg">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors group">
+                                <td class="px-4 md:px-6 py-3">
+                                    <div class="flex items-center space-x-3 md:space-x-4">
+                                        <div class="w-10 h-14 bg-gray-200 rounded overflow-hidden shadow-sm flex-shrink-0">
+                                            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=100" class="w-full h-full object-cover" alt="The Design of Everyday Things">
+                                        </div>
+                                        <div class="min-w-0">
+                                            <div class="font-semibold text-gray-900 dark:text-white truncate max-w-[120px] md:max-w-none">Everyday Things</div>
+                                            <div class="text-xs text-gray-500 mt-0.5">Don Norman</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-4 md:px-6 py-3 font-mono text-xs">978-0465050659</td>
+                                <td class="px-4 md:px-6 py-3 text-xs text-gray-500">Oct 24</td>
+                                <td class="px-4 md:px-6 py-3 text-right">
+                                    <div class="flex items-center justify-end space-x-1 md:space-x-2">
+                                        <button class="p-1.5 rounded-md hover:bg-primary/10 text-gray-400 hover:text-primary transition-colors">
+                                            <span class="material-icons text-sm">edit</span>
+                                        </button>
+                                        <button class="p-1.5 rounded-md hover:bg-red-50 text-gray-400 hover:text-red-500 transition-colors">
+                                            <span class="material-icons text-sm">delete</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors group">
+                                <td class="px-4 md:px-6 py-3">
+                                    <div class="flex items-center space-x-3 md:space-x-4">
+                                        <div class="w-10 h-14 bg-gray-200 rounded overflow-hidden shadow-sm flex-shrink-0">
+                                            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=100" class="w-full h-full object-cover" alt="Clean Code">
+                                        </div>
+                                        <div class="min-w-0">
+                                            <div class="font-semibold text-gray-900 dark:text-white truncate max-w-[120px] md:max-w-none">Clean Code</div>
+                                            <div class="text-xs text-gray-500 mt-0.5">Robert C. Martin</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-4 md:px-6 py-3 font-mono text-xs">978-0132350884</td>
+                                <td class="px-4 md:px-6 py-3 text-xs text-gray-500">Oct 23</td>
+                                <td class="px-4 md:px-6 py-3 text-right">
+                                    <div class="flex items-center justify-end space-x-1 md:space-x-2">
+                                        <button class="p-1.5 rounded-md hover:bg-primary/10 text-gray-400 hover:text-primary transition-colors">
+                                            <span class="material-icons text-sm">edit</span>
+                                        </button>
+                                        <button class="p-1.5 rounded-md hover:bg-red-50 text-gray-400 hover:text-red-500 transition-colors">
+                                            <span class="material-icons text-sm">delete</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-colors group">
+                                <td class="px-4 md:px-6 py-3">
+                                    <div class="flex items-center space-x-3 md:space-x-4">
+                                        <div class="w-10 h-14 bg-gray-200 rounded overflow-hidden shadow-sm flex-shrink-0">
+                                            <img src="https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&q=80&w=100" class="w-full h-full object-cover" alt="Thinking Fast">
+                                        </div>
+                                        <div class="min-w-0">
+                                            <div class="font-semibold text-gray-900 dark:text-white truncate max-w-[120px] md:max-w-none">Thinking Fast</div>
+                                            <div class="text-xs text-gray-500 mt-0.5">Daniel Kahneman</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-4 md:px-6 py-3 font-mono text-xs">978-0374533557</td>
+                                <td class="px-4 md:px-6 py-3 text-xs text-gray-500">Oct 21</td>
+                                <td class="px-4 md:px-6 py-3 text-right">
+                                    <div class="flex items-center justify-end space-x-1 md:space-x-2">
+                                        <button class="p-1.5 rounded-md hover:bg-primary/10 text-gray-400 hover:text-primary transition-colors">
+                                            <span class="material-icons text-sm">edit</span>
+                                        </button>
+                                        <button class="p-1.5 rounded-md hover:bg-red-50 text-gray-400 hover:text-red-500 transition-colors">
+                                            <span class="material-icons text-sm">delete</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="h-8"></div>
+        </div>
+    </main>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            
+            // Toggle sidebar position
+            sidebar.classList.toggle('-translate-x-full');
+            
+            // Toggle overlay visibility
+            overlay.classList.toggle('hidden');
+        }
+    </script>
+</body>
+
+</html>

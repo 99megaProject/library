@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>LuminaLib - Search</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Lexend:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7f13ec",
+                        "primary-dark": "#5e0eb0",
+                        "primary-hover": "#731ec2",
+                        "background-light": "#f7f6f8",
+                        "background-dark": "#191022",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#231630",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "body": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                    boxShadow: {
+                        'soft-purple': '0 10px 40px -10px rgba(127, 19, 236, 0.15)',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #cbd5e1;
+        }
+
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-100 antialiased min-h-screen flex flex-col transition-colors duration-300">
+    <!-- Navbar -->
+    <div id="header-placeholder"></div>
+    <!-- Search Header -->
+    <header
+        class="bg-surface-light dark:bg-surface-dark border-b border-slate-200 dark:border-slate-800 pt-8 pb-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto space-y-6">
+            <h1 class="text-3xl font-bold text-center text-slate-900 dark:text-white">Find Your Next Great Read</h1>
+            <div class="relative group">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <span
+                        class="material-icons-round text-primary text-2xl group-focus-within:scale-110 transition-transform">search</span>
+                </div>
+                <input
+                    class="block w-full pl-12 pr-4 py-4 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl leading-5 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary shadow-sm transition-all text-lg"
+                    placeholder="Search by title, author, or ISBN..." type="text" />
+                <button
+                    class="absolute inset-y-2 right-2 px-6 bg-primary hover:bg-primary-hover text-white rounded-lg font-medium transition-colors shadow-lg shadow-primary/20">
+                    Search
+                </button>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2">
+                <button
+                    class="px-5 py-2 rounded-full text-sm font-medium bg-primary text-white shadow-lg shadow-primary/25 transition-transform hover:-translate-y-0.5">All</button>
+                <button
+                    class="px-5 py-2 rounded-full text-sm font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-primary/50 hover:text-primary transition-all hover:-translate-y-0.5">Title</button>
+                <button
+                    class="px-5 py-2 rounded-full text-sm font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-primary/50 hover:text-primary transition-all hover:-translate-y-0.5">Author</button>
+                <button
+                    class="px-5 py-2 rounded-full text-sm font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-primary/50 hover:text-primary transition-all hover:-translate-y-0.5">ISBN</button>
+            </div>
+        </div>
+    </header>
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Sidebar Filters -->
+            <aside class="w-full lg:w-64 flex-shrink-0 space-y-8">
+                <!-- Mobile Toggle (Visible only on small screens) -->
+                <div class="lg:hidden mb-4">
+                    <button class="flex items-center gap-2 text-slate-600 dark:text-slate-300 font-medium">
+                        <span class="material-icons-round">filter_list</span>
+                        Show Filters
+                    </button>
+                </div>
+                <div class="hidden lg:block space-y-8 sticky top-24">
+                    <!-- Genre Filter -->
+                    <div class="space-y-3">
+                        <h3
+                            class="text-sm uppercase tracking-wider text-slate-400 font-bold flex items-center justify-between">
+                            Genre
+                            <span
+                                class="material-icons-round text-base cursor-pointer hover:text-primary">expand_less</span>
+                        </h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary"
+                                    type="checkbox" />
+                                <span
+                                    class="text-slate-600 dark:text-slate-300 group-hover:text-primary transition-colors">Fiction</span>
+                                <span
+                                    class="ml-auto text-xs text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">128</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary"
+                                    type="checkbox" />
+                                <span
+                                    class="text-slate-600 dark:text-slate-300 group-hover:text-primary transition-colors">Science
+                                    Fiction</span>
+                                <span
+                                    class="ml-auto text-xs text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">45</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary"
+                                    type="checkbox" />
+                                <span
+                                    class="text-slate-600 dark:text-slate-300 group-hover:text-primary transition-colors">Biography</span>
+                                <span
+                                    class="ml-auto text-xs text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">23</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary"
+                                    type="checkbox" />
+                                <span
+                                    class="text-slate-600 dark:text-slate-300 group-hover:text-primary transition-colors">History</span>
+                                <span
+                                    class="ml-auto text-xs text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">67</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="w-full h-px bg-slate-200 dark:bg-slate-800"></div>
+                    <!-- Availability Filter -->
+                    <div class="space-y-3">
+                        <h3
+                            class="text-sm uppercase tracking-wider text-slate-400 font-bold flex items-center justify-between">
+                            Availability
+                            <span
+                                class="material-icons-round text-base cursor-pointer hover:text-primary">expand_less</span>
+                        </h3>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <div
+                                    class="w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center group-hover:border-primary">
+                                    <div
+                                        class="w-2 h-2 rounded-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                                    </div>
+                                </div>
+                                <span
+                                    class="text-slate-600 dark:text-slate-300 group-hover:text-primary transition-colors">In
+                                    Stock</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <div
+                                    class="w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center group-hover:border-primary">
+                                </div>
+                                <span
+                                    class="text-slate-600 dark:text-slate-300 group-hover:text-primary transition-colors">Available
+                                    Online</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="w-full h-px bg-slate-200 dark:bg-slate-800"></div>
+                    <!-- Rating Filter -->
+                    <div class="space-y-3">
+                        <h3
+                            class="text-sm uppercase tracking-wider text-slate-400 font-bold flex items-center justify-between">
+                            Rating
+                            <span
+                                class="material-icons-round text-base cursor-pointer hover:text-primary">expand_less</span>
+                        </h3>
+                        <div class="space-y-1">
+                            <button
+                                class="flex items-center gap-2 group w-full hover:bg-slate-100 dark:hover:bg-slate-800 p-1 rounded-md transition-colors -ml-1">
+                                <div class="flex text-yellow-400">
+                                    <span class="material-icons-round text-sm">star</span>
+                                    <span class="material-icons-round text-sm">star</span>
+                                    <span class="material-icons-round text-sm">star</span>
+                                    <span class="material-icons-round text-sm">star</span>
+                                    <span class="material-icons-round text-sm text-slate-300">star</span>
+                                </div>
+                                <span
+                                    class="text-sm text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white">&amp;
+                                    Up</span>
+                            </button>
+                            <button
+                                class="flex items-center gap-2 group w-full hover:bg-slate-100 dark:hover:bg-slate-800 p-1 rounded-md transition-colors -ml-1">
+                                <div class="flex text-yellow-400">
+                                    <span class="material-icons-round text-sm">star</span>
+                                    <span class="material-icons-round text-sm">star</span>
+                                    <span class="material-icons-round text-sm">star</span>
+                                    <span class="material-icons-round text-sm text-slate-300">star</span>
+                                    <span class="material-icons-round text-sm text-slate-300">star</span>
+                                </div>
+                                <span
+                                    class="text-sm text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white">&amp;
+                                    Up</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+            <!-- Book Grid -->
+            <div class="flex-1">
+                <div class="flex justify-between items-center mb-6">
+                    <p class="text-slate-500 text-sm">Showing <span
+                            class="font-bold text-slate-900 dark:text-white">1-12</span> of <span
+                            class="font-bold text-slate-900 dark:text-white">456</span> results</p>
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm text-slate-500">Sort by:</span>
+                        <select
+                            class="bg-transparent text-sm font-medium text-slate-700 dark:text-slate-200 border-none focus:ring-0 cursor-pointer pr-8 pl-1 py-0">
+                            <option>Relevance</option>
+                            <option>Newest</option>
+                            <option>Highest Rated</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6 mb-12">
+                    <!-- Book Card 1 -->
+                    <div
+                        class="group bg-surface-light dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:shadow-primary/10 hover:border-primary/30 transition-all duration-300 flex flex-col h-full">
+                        <div class="relative aspect-[2/3] overflow-hidden bg-slate-100">
+                            <img alt="Book cover of The Milkman"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                data-alt="Minimalist book cover with bold typography on a textured background"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAV74y_DJGd_fzgHJO_85aB9NQ3b4L158_MEVbVLq7zOu1bdO7aCu04Xo62_XHPk8IvNxIyPmVelH1QYdbdhDlsFOovfWPvfLFYuWn_CtQBltmGXhGR2hVx91knmrhyycQLx5NzYYRe1PX-AJfegzKAejgd0JjRUhTMboRWXViOijPSPmqbdSTEnYz2Qa7hnjyDKH6Ytp6GtKIGDB-NbFCAhM_rqVEu7ymdlpuFKisyqBZ6W9dEFdxkqX69GyMfAU7Pa80a36qexd-g" />
+                            <div class="absolute top-3 left-3">
+                                <span
+                                    class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 border border-green-200 dark:border-green-800">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-green-500 mr-1.5"></span>
+                                    In Stock
+                                </span>
+                            </div>
+                            <!-- Quick Action Overlay -->
+                            <div
+                                class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[2px]">
+                                <button
+                                    class="bg-white text-primary px-6 py-2 rounded-full font-medium shadow-lg hover:bg-primary hover:text-white transition-colors transform translate-y-4 group-hover:translate-y-0 duration-300">View
+                                    Details</button>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <h3
+                                class="font-bold text-lg text-slate-900 dark:text-white leading-tight mb-1 group-hover:text-primary transition-colors">
+                                The Milkman</h3>
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-primary/10 text-primary p-0.5 rounded-full">
+                                    <span class="material-icons-round text-[14px] align-middle">person</span>
+                                </span>
+                                <span class="text-sm font-medium text-slate-600 dark:text-slate-300">Anna Burns</span>
+                            </div>
+                            <div class="flex items-center gap-4 text-xs text-slate-500 mb-3">
+                                <div class="flex items-center text-yellow-500">
+                                    <span class="material-icons-round text-sm">star</span>
+                                    <span class="font-bold ml-1 text-slate-700 dark:text-slate-200">4.5</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-icons-round text-sm">calendar_today</span>
+                                    2018
+                                </div>
+                            </div>
+                            <p class="text-slate-500 text-sm line-clamp-2 mb-4">
+                                In an unnamed city, middle sister stands out for the wrong reasons. She reads while
+                                walking, for one.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Book Card 2 -->
+                    <div
+                        class="group bg-surface-light dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:shadow-primary/10 hover:border-primary/30 transition-all duration-300 flex flex-col h-full">
+                        <div class="relative aspect-[2/3] overflow-hidden bg-slate-100">
+                            <img alt="Book cover of Design Systems"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                data-alt="Abstract geometric pattern book cover design"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFUP13VJ8kEqcFtp_vR3UgcE5JUvwXHrG65ib0kzWXPlDMeGLXAoHQQu7i3E8m1JhUp8IYZzBJvltJ15EILQVawlUE69IBenTArtl-J8K3yoIID13Z7PjXGD7MnCM2_ry5uwlfowL6BP4Aujc6-s6Oxnvdp2WE9siFdCmlhPJ23CxHJZ8rLpPTn4AkomoMgrhE4J1SFzwffRJ1d_KTNe0cEENdm5oKMDp1TItTQCxVwZNWw8s1Zi27p0M7rUdb4zwTJRnZVpdXcIwW" />
+                            <div class="absolute top-3 left-3">
+                                <span
+                                    class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary-300 border border-primary/20">
+                                    <span class="material-icons-round text-[14px] mr-1">schedule</span>
+                                    Borrowed
+                                </span>
+                            </div>
+                            <div
+                                class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[2px]">
+                                <button
+                                    class="bg-white text-primary px-6 py-2 rounded-full font-medium shadow-lg hover:bg-primary hover:text-white transition-colors transform translate-y-4 group-hover:translate-y-0 duration-300">View
+                                    Details</button>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <h3
+                                class="font-bold text-lg text-slate-900 dark:text-white leading-tight mb-1 group-hover:text-primary transition-colors">
+                                Design Systems</h3>
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-primary/10 text-primary p-0.5 rounded-full">
+                                    <span class="material-icons-round text-[14px] align-middle">person</span>
+                                </span>
+                                <span class="text-sm font-medium text-slate-600 dark:text-slate-300">Alla
+                                    Kholmatova</span>
+                            </div>
+                            <div class="flex items-center gap-4 text-xs text-slate-500 mb-3">
+                                <div class="flex items-center text-yellow-500">
+                                    <span class="material-icons-round text-sm">star</span>
+                                    <span class="font-bold ml-1 text-slate-700 dark:text-slate-200">4.8</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-icons-round text-sm">calendar_today</span>
+                                    2017
+                                </div>
+                            </div>
+                            <p class="text-slate-500 text-sm line-clamp-2 mb-4">
+                                A comprehensive guide to creating design languages and maintaining them in a growing
+                                team environment.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Book Card 3 -->
+                    <div
+                        class="group bg-surface-light dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:shadow-primary/10 hover:border-primary/30 transition-all duration-300 flex flex-col h-full">
+                        <div class="relative aspect-[2/3] overflow-hidden bg-slate-100">
+                            <img alt="Book cover of The Great Gatsby"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                data-alt="Classic vintage book cover illustration"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7-8owcvpKGsBWxCoep5in0kT_AIU1LNwLp1Q5eioAQ9o-vJwJb5qA2oF7MTu6lO16ljKaoGoiBTFg7yjQ0dXl_QaULVfCVfRrFsy6hv-DaOJrdQPqwxtBLCOwSYUoNdRWnHcPrv2XuQY44V2X0JACDA2SYnzxLSYMKSpRPA0E0yBg_88K9oWo3DVI3Iovc9fSnuR_JjZaBfNcBvIG6fPJqtg_mVNEQw8d-FFk27eufv40NKZH0eoGAb8RA1OimywNYybFc0ZlqTpu" />
+                            <div class="absolute top-3 left-3">
+                                <span
+                                    class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 border border-green-200 dark:border-green-800">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-green-500 mr-1.5"></span>
+                                    In Stock
+                                </span>
+                            </div>
+                            <div
+                                class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[2px]">
+                                <button
+                                    class="bg-white text-primary px-6 py-2 rounded-full font-medium shadow-lg hover:bg-primary hover:text-white transition-colors transform translate-y-4 group-hover:translate-y-0 duration-300">View
+                                    Details</button>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <h3
+                                class="font-bold text-lg text-slate-900 dark:text-white leading-tight mb-1 group-hover:text-primary transition-colors">
+                                The Great Gatsby</h3>
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-primary/10 text-primary p-0.5 rounded-full">
+                                    <span class="material-icons-round text-[14px] align-middle">person</span>
+                                </span>
+                                <span class="text-sm font-medium text-slate-600 dark:text-slate-300">F. Scott
+                                    Fitzgerald</span>
+                            </div>
+                            <div class="flex items-center gap-4 text-xs text-slate-500 mb-3">
+                                <div class="flex items-center text-yellow-500">
+                                    <span class="material-icons-round text-sm">star</span>
+                                    <span class="font-bold ml-1 text-slate-700 dark:text-slate-200">4.2</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-icons-round text-sm">calendar_today</span>
+                                    1925
+                                </div>
+                            </div>
+                            <p class="text-slate-500 text-sm line-clamp-2 mb-4">
+                                The story of the mysteriously wealthy Jay Gatsby and his love for the beautiful Daisy
+                                Buchanan.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Book Card 4 -->
+                    <div
+                        class="group bg-surface-light dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:shadow-primary/10 hover:border-primary/30 transition-all duration-300 flex flex-col h-full">
+                        <div class="relative aspect-[2/3] overflow-hidden bg-slate-100">
+                            <img alt="Book cover of Atomic Habits"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                data-alt="Modern minimalist cover with large bold typography"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbMPE9gtdCj1xuDl2Ygq2raQLUadjstt12e4LUfRMtiKfnT8OIY33lwblqqLAJ-jTPTbkE4V8Wr22JeCe5onk39v5pwZNt8gKTMUy-H2xGaNkbIf5wHjOrdCXoa6GSq8m0A-7UiZbQKn-bJViZadBb2615-spZ9V1UY-i4pQ7U9GmPOxUp0K5-aX428NwN9K2RiUHOs-R_yNxkL5wzmIAuKzCDe0uotLBCIOGF_tln4i7oHb55bS9BwuW_nsX_Jxro5_3L4n9pzqoA" />
+                            <div class="absolute top-3 left-3">
+                                <span
+                                    class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 border border-green-200 dark:border-green-800">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-green-500 mr-1.5"></span>
+                                    In Stock
+                                </span>
+                            </div>
+                            <div
+                                class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[2px]">
+                                <button
+                                    class="bg-white text-primary px-6 py-2 rounded-full font-medium shadow-lg hover:bg-primary hover:text-white transition-colors transform translate-y-4 group-hover:translate-y-0 duration-300">View
+                                    Details</button>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <h3
+                                class="font-bold text-lg text-slate-900 dark:text-white leading-tight mb-1 group-hover:text-primary transition-colors">
+                                Atomic Habits</h3>
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-primary/10 text-primary p-0.5 rounded-full">
+                                    <span class="material-icons-round text-[14px] align-middle">person</span>
+                                </span>
+                                <span class="text-sm font-medium text-slate-600 dark:text-slate-300">James Clear</span>
+                            </div>
+                            <div class="flex items-center gap-4 text-xs text-slate-500 mb-3">
+                                <div class="flex items-center text-yellow-500">
+                                    <span class="material-icons-round text-sm">star</span>
+                                    <span class="font-bold ml-1 text-slate-700 dark:text-slate-200">4.9</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-icons-round text-sm">calendar_today</span>
+                                    2018
+                                </div>
+                            </div>
+                            <p class="text-slate-500 text-sm line-clamp-2 mb-4">
+                                An easy &amp; proven way to build good habits &amp; break bad ones. Tiny Changes,
+                                Remarkable Results.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Book Card 5 -->
+                    <div
+                        class="group bg-surface-light dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:shadow-primary/10 hover:border-primary/30 transition-all duration-300 flex flex-col h-full">
+                        <div class="relative aspect-[2/3] overflow-hidden bg-slate-100">
+                            <img alt="Book cover of The Alchemist"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                data-alt="Mystical illustration of a desert landscape"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxBx5Y6VI4OMsCmTRy2LGJley2sp3G3NKWl2aytAIYxBrxRzRiCr_BIpvOr7rNuFAB47X6PsiW03ZWXR-Fa_hRIXE1d0oM3LgPYjOzfj52Qp2qo-2suJwGnRIV6f8mMRTf8G_9HSRPj3_24_bLghv43VJ36S3ZsUT7eRB8qQVgvQfDPdcXVKMg8QvaNpqzDT43SeOUNEEA0Vu6ZcP4LnLVEb_F5ObS7Vkzy2zJNGYah-wtbEtguFNDfS6N9fJx2xdzfK1cHKtP500i" />
+                            <div class="absolute top-3 left-3">
+                                <span
+                                    class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary dark:bg-primary/20 dark:text-primary-300 border border-primary/20">
+                                    <span class="material-icons-round text-[14px] mr-1">schedule</span>
+                                    Borrowed
+                                </span>
+                            </div>
+                            <div
+                                class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[2px]">
+                                <button
+                                    class="bg-white text-primary px-6 py-2 rounded-full font-medium shadow-lg hover:bg-primary hover:text-white transition-colors transform translate-y-4 group-hover:translate-y-0 duration-300">View
+                                    Details</button>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <h3
+                                class="font-bold text-lg text-slate-900 dark:text-white leading-tight mb-1 group-hover:text-primary transition-colors">
+                                The Alchemist</h3>
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-primary/10 text-primary p-0.5 rounded-full">
+                                    <span class="material-icons-round text-[14px] align-middle">person</span>
+                                </span>
+                                <span class="text-sm font-medium text-slate-600 dark:text-slate-300">Paulo Coelho</span>
+                            </div>
+                            <div class="flex items-center gap-4 text-xs text-slate-500 mb-3">
+                                <div class="flex items-center text-yellow-500">
+                                    <span class="material-icons-round text-sm">star</span>
+                                    <span class="font-bold ml-1 text-slate-700 dark:text-slate-200">4.7</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-icons-round text-sm">calendar_today</span>
+                                    1988
+                                </div>
+                            </div>
+                            <p class="text-slate-500 text-sm line-clamp-2 mb-4">
+                                A magical story of Santiago, an Andalusian shepherd boy who yearns to travel in search
+                                of a worldly treasure.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Book Card 6 -->
+                    <div
+                        class="group bg-surface-light dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-xl hover:shadow-primary/10 hover:border-primary/30 transition-all duration-300 flex flex-col h-full">
+                        <div class="relative aspect-[2/3] overflow-hidden bg-slate-100">
+                            <img alt="Book cover of Sapiens"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                data-alt="Minimalist graphic of a human fingerprint"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuMtuLzXJldwW3IeH-qE7UsdBHNhjzAKdxHUvF9q4i0KmuIdi52yenWXXcDv33mjgcK6nmXMjwcvY3EiY6N2XwmEEYhO4k3IB61PmbpjDgpXZv-VGgjDROVV2_4yxpNCw8-4LCZaHld_3TdtSwbuyLfbRfgmAfq1vqbsHK5tTV-f9I5-jv0NixIoWtFMeb8WqtoPjyEc0uHwYWheOAfD4VAtw-m5mefUke94_NLWqpxfKYW0sly2z5SarVn0C-zCz9HNA7Unz29oTA" />
+                            <div class="absolute top-3 left-3">
+                                <span
+                                    class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 border border-green-200 dark:border-green-800">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-green-500 mr-1.5"></span>
+                                    In Stock
+                                </span>
+                            </div>
+                            <div
+                                class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[2px]">
+                                <button
+                                    class="bg-white text-primary px-6 py-2 rounded-full font-medium shadow-lg hover:bg-primary hover:text-white transition-colors transform translate-y-4 group-hover:translate-y-0 duration-300">View
+                                    Details</button>
+                            </div>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <h3
+                                class="font-bold text-lg text-slate-900 dark:text-white leading-tight mb-1 group-hover:text-primary transition-colors">
+                                Sapiens</h3>
+                            <div class="flex items-center gap-2 mb-3">
+                                <span class="bg-primary/10 text-primary p-0.5 rounded-full">
+                                    <span class="material-icons-round text-[14px] align-middle">person</span>
+                                </span>
+                                <span class="text-sm font-medium text-slate-600 dark:text-slate-300">Yuval Noah
+                                    Harari</span>
+                            </div>
+                            <div class="flex items-center gap-4 text-xs text-slate-500 mb-3">
+                                <div class="flex items-center text-yellow-500">
+                                    <span class="material-icons-round text-sm">star</span>
+                                    <span class="font-bold ml-1 text-slate-700 dark:text-slate-200">4.6</span>
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-icons-round text-sm">calendar_today</span>
+                                    2011
+                                </div>
+                            </div>
+                            <p class="text-slate-500 text-sm line-clamp-2 mb-4">
+                                A brief history of humankind, exploring how biology and history have defined us and
+                                enhanced our understanding.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Pagination -->
+                <div class="flex justify-center items-center gap-2 mb-12">
+                    <button
+                        class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:border-primary hover:text-primary transition-colors disabled:opacity-50">
+                        <span class="material-icons-round text-lg">chevron_left</span>
+                    </button>
+                    <button
+                        class="w-10 h-10 flex items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/30 font-medium transition-transform hover:-translate-y-0.5">1</button>
+                    <button
+                        class="w-10 h-10 flex items-center justify-center rounded-full text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition-colors">2</button>
+                    <button
+                        class="w-10 h-10 flex items-center justify-center rounded-full text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition-colors">3</button>
+                    <span class="text-slate-400 px-2">...</span>
+                    <button
+                        class="w-10 h-10 flex items-center justify-center rounded-full text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition-colors">10</button>
+                    <button
+                        class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:border-primary hover:text-primary transition-colors">
+                        <span class="material-icons-round text-lg">chevron_right</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        // Load Header
+        fetch('header.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('header-placeholder').innerHTML = data;
+                // Move classes from loaded body to current body if needed, 
+                // but usually we just want the content inside body.
+                // For simple inclusion, we strip the html/head/body tags for cleaner DOM
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(data, 'text/html');
+                const nav = doc.querySelector('nav');
+                // Inject the nav before the header placeholder or replace it
+                document.getElementById('header-placeholder').replaceWith(nav);
+                // --- ADD THIS LINE ---
+                // Notify the document that the header is now in the DOM
+                window.dispatchEvent(new Event('headerLoaded'));
+                // Also inject the styles/scripts from the header head if missing
+                // (In a real backend include, this happens automatically on server side)
+            });
+
+        // Load Footer
+        fetch('footer.html')
+            .then(response => response.text())
+            .then(data => {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(data, 'text/html');
+                const footer = doc.querySelector('footer');
+                document.getElementById('footer-placeholder').replaceWith(footer);
+            });
+    </script>
+
+    <script type="module" src="header.js"></script>
+</body>
+
+</html>

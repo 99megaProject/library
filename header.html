@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>LuminaLib - Search</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            // Merged Colors from both designs
+            "primary": "#7f13ec",
+            "primary-dark": "#5e0eb0",
+            "primary-hover": "#731ec2", // Added for search page
+            "background-light": "#f7f6f8",
+            "background-dark": "#191022",
+            "surface-light": "#ffffff",
+            "surface-dark": "#231630",
+          },
+          fontFamily: {
+            "display": ["Manrope", "sans-serif"],
+            "body": ["Lexend", "sans-serif"] // Added for search page
+          },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+          boxShadow: {
+            'soft-purple': '0 10px 40px -10px rgba(127, 19, 236, 0.15)',
+            'glow': '0 0 20px rgba(127, 19, 236, 0.3)',
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    /* Scrollbar styles for the search page */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+    
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+  </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-800 dark:text-slate-100 font-display transition-colors duration-300 flex flex-col min-h-screen">
+  
+  <nav class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10 dark:border-primary/20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+          <span class="material-icons text-primary text-3xl">local_library</span>
+          <span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Lumina<span class="text-primary">Lib</span></span>
+        </div>
+        
+        <div class="hidden md:block">
+          <div class="ml-10 flex items-baseline space-x-8">
+            <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors" href="/">Home</a>
+            <a class="text-primary font-semibold px-3 py-2 rounded-md text-sm transition-colors" href="search.html">Search</a>
+            <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors" href="#gallery">Gallery</a>
+            <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors" href="#about">About</a>
+          </div>
+        </div>
+        
+        <div class="hidden md:flex items-center gap-4">
+          <button class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary">
+            <span class="material-icons">search</span>
+          </button>
+          <a class="bg-primary hover:bg-primary-dark text-white px-6 py-2.5 rounded-full text-sm font-bold shadow-soft-purple transition-all transform hover:-translate-y-0.5" href="#join">
+            Join Now
+          </a>
+        </div>
+        
+        <div class="-mr-2 flex md:hidden">
+          <button id="mobile-menu-btn" class="inline-flex items-center justify-center p-2 rounded-md text-slate-600 dark:text-slate-300 hover:text-primary focus:outline-none" type="button">
+            <span class="material-icons" id="menu-icon">menu</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="absolute top-20 left-0 w-full bg-white dark:bg-background-dark border-b border-primary/10 shadow-xl md:hidden transform scale-y-0 opacity-0 origin-top transition-all duration-300 ease-in-out">
+      <div class="px-6 pt-4 pb-6 space-y-2 flex flex-col">
+        <a class="block text-slate-600 dark:text-slate-300 font-medium px-3 py-3 rounded-md text-base hover:text-primary hover:bg-primary/5" href="/">Home</a>
+        <a class="block text-primary font-bold px-3 py-3 rounded-md text-base hover:bg-primary/5" href="search.html">Search</a>
+        <a class="block text-slate-600 dark:text-slate-300 font-medium px-3 py-3 rounded-md text-base hover:text-primary hover:bg-primary/5" href="#gallery">Gallery</a>
+        <a class="block text-slate-600 dark:text-slate-300 font-medium px-3 py-3 rounded-md text-base hover:text-primary hover:bg-primary/5" href="#gallery">About</a>
+        <a class="block text-slate-600 dark:text-slate-300 font-medium px-3 py-3 rounded-md text-base hover:text-primary hover:bg-primary/5" href="#gallery">Facilities</a>
+        
+        <div class="pt-4 mt-2 border-t border-slate-100 dark:border-slate-800">
+          <a class="block w-full text-center bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-full text-base font-bold shadow-lg" href="#join">Join Now</a>
+        </div>
+      </div>
+    </div>
+  </nav>
